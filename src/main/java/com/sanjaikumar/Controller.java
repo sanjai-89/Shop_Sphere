@@ -12,23 +12,34 @@ public class Controller {
 
      public void choice(){
          while(true){
-             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+//             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              System.out.println("1.LIST PRODUCTS");
              System.out.println("2.ADD PRODUCT");
              System.out.println("3.INCREASE STOCK");
              System.out.println("4.DECREASE STOCK");
+
              System.out.println("5.EXIT");
              System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              System.out.print("ENTER YOUR CHOICE: ");
              int ch=s.nextInt();
              if(ch==1){
                  List<Product_Model> list=prod.getProd();
-                 if(list.isEmpty()) System.out.println("No products int the Inventory");
+                 if(list.isEmpty()){
+                     System.out.println("No products int the Inventory");
+                 }
                  else{
-                 System.out.println("NAME                                     |      ID       |         PRICE          |      QUANTITY AVAILABLE");
+                     System.out.println("Products available");
+                     System.out.println();
+//                 System.out.println("NAME                     |      ID       |         PRICE          |      QUANTITY AVAILABLE");
                  for(Product_Model p:list){
-                     System.out.println(p.getName()+"         |    "+p.getID()+"    |    "+p.getPrice()+"    |    "+p.getQuantity());
-                 }}
+                     System.out.println("Product Name - "+p.getName());
+                     System.out.println("Product ID   - "+p.getID());
+                     System.out.println("Price        - "+p.getPrice());
+                     System.out.println("Quantity     - "+p.getQuantity());
+                     System.out.println();
+//             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+                 }
+                 }
              System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              }
              else if(ch==2){
@@ -49,9 +60,10 @@ public class Controller {
                  System.out.println("1.ID of the product");
                  System.out.println("2.Name of the product");
              System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+                 System.out.println("Enter your choice: ");
                  int choice=s.nextInt();
                  if(choice==1){
-                     System.out.println("Enter your choice: ");
+                     System.out.println("Enter product ID: ");
                      int k=s.nextInt();
                      System.out.println("Enter the quantity to be increased");
                      int q1=s.nextInt();
@@ -61,7 +73,7 @@ public class Controller {
                  }
                  else if(choice ==2){
                      s.nextLine();
-                     System.out.println("Enter your choice: ");
+                     System.out.println("Enter product name: ");
                      String n=s.nextLine();
                      System.out.println("Enter the quantity to be increased");
                      int q1=s.nextInt();
@@ -77,6 +89,8 @@ public class Controller {
                  System.out.println();
                  System.out.println("1.ID of the product");
                  System.out.println("2.Name of the product");
+
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
                  System.out.println("Enter your choice: ");
                  int choice=s.nextInt();
                  if(choice==1){
@@ -85,6 +99,7 @@ public class Controller {
                      System.out.println("Enter the quantity to be decreased");
                      int q1=s.nextInt();
                     System.out.println(prod.decrement_stock(k,q1));
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
 
                  }
                  else if(choice ==2){
@@ -94,6 +109,7 @@ public class Controller {
                      System.out.println("Enter the quantity to be decreased");
                      int q1=s.nextInt();
                      System.out.println(prod.decrement_stock(n,q1));
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
                  }
 
              }

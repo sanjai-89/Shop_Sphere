@@ -17,8 +17,7 @@ public class Inventory {
 
         for(Product_Model p:l){
             if(p.getID()==id){
-                int d=p.getQuantity()+quantity;
-                p.setQuantity(d);
+                p.Increase_Quantity(quantity);
                 return true;
             }
         }
@@ -29,8 +28,7 @@ public class Inventory {
 
         for(Product_Model p:l){
             if(p.getName().equals(name)){
-                int d=p.getQuantity()+quantity;
-                p.setQuantity(d);
+                p.Increase_Quantity(quantity);
                 return true;
             }
         }
@@ -41,10 +39,9 @@ public class Inventory {
       public String decrement_stock(int id,int quantity){
         for(Product_Model p:l){
             if(p.getID()==id){
-                if(p.getQuantity()<quantity) return "Stocks are less than the given quantity";
-                int d=p.getQuantity()-quantity;
-                p.setQuantity(d);
+               if(p.Decrease_Quantity(quantity))
                 return "Stocks decreased";
+               else return "Stocks left are less than the given quantity";
             }
         }
         return "No relevent product found";
@@ -52,10 +49,10 @@ public class Inventory {
       public String decrement_stock(String name,int quantity){
         for(Product_Model p:l){
             if(p.getName().equals(name)){
-                if(p.getQuantity()<quantity) return "Stocks are less than the given quantity";
-                int d=p.getQuantity()-quantity;
-                p.setQuantity(d);
-                return "Stocks decreased";
+                if(p.Decrease_Quantity(quantity))
+                    return "Stocks decreased";
+                else return "Stocks left are less than the given quantity";
+
             }
         }
         return "No relevent product found";
