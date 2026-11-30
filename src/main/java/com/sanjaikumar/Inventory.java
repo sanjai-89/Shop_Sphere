@@ -8,6 +8,7 @@ public class Inventory {
     public Inventory(){
         l=new ArrayList<>();
     }
+
      public void add_product(Product_Model p){
         l.add(p);
         System.out.println("Product Added successfully");
