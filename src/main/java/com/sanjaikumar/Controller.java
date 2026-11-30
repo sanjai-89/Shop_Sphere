@@ -17,8 +17,9 @@ public class Controller {
              System.out.println("2.ADD PRODUCT");
              System.out.println("3.INCREASE STOCK");
              System.out.println("4.DECREASE STOCK");
-
-             System.out.println("5.EXIT");
+             System.out.println("5.SET LOW STOCK THRESHOLD");
+             System.out.println("6.LOW STOCK PRODUCTS");
+             System.out.println("7.EXIT");
              System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              System.out.print("ENTER YOUR CHOICE: ");
              int ch=s.nextInt();
@@ -113,6 +114,25 @@ public class Controller {
                  }
 
              }
+             else if(ch==5){
+                 System.out.println("Enter the threshold: ");
+                 int n=s.nextInt();
+                 prod.set_threshold(n);
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+             }
+
+             else if(ch==6){
+                 List<Product_Model> lis=prod.low_stock();
+                 System.out.println("LOW STOCK PRODUCTS");
+                 for(Product_Model p:lis){
+                     System.out.println("Product Name - "+p.getName());
+                     System.out.println("Product ID   - "+p.getID());
+                     System.out.println("Price        - "+p.getPrice());
+                     System.out.println("Quantity     - "+p.getQuantity());
+                     System.out.println();
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+
+             }}
              else break;
          }
      }

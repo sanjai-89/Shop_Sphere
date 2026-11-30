@@ -4,15 +4,20 @@ import java.util.ArrayList;
 
 public class Inventory {
     private List<Product_Model>l;
+    private int low;
 
     public Inventory(){
         l=new ArrayList<>();
+    }
+    public void set_threshold(int n){
+        this.low=n;
     }
 
      public void add_product(Product_Model p){
         l.add(p);
         System.out.println("Product Added successfully");
      }
+
       public boolean increment_stock(int id,int quantity){
 
         for(Product_Model p:l){
@@ -60,6 +65,14 @@ public class Inventory {
 
       public  List<Product_Model> getProd(){
         return l;
+      }
+
+      public List<Product_Model> low_stock(){
+        List<Product_Model> list=new ArrayList<>();
+        for(Product_Model p:l){
+            if(p.getQuantity()<=low) list.add(p);
+        }
+        return list;
       }
 
 
