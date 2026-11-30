@@ -26,7 +26,7 @@ public class Controller {
              if(ch==1){
                  List<Product_Model> list=prod.getProd();
                  if(list.isEmpty()){
-                     System.out.println("No products int the Inventory");
+                     System.out.println("No products in the Inventory");
                  }
                  else{
                      System.out.println("Products available");
@@ -86,7 +86,7 @@ public class Controller {
 
              }
              else if(ch==4){
-                 System.out.println("Increase the stock of the product by");
+                 System.out.println("Decrease the stock of the product by");
                  System.out.println();
                  System.out.println("1.ID of the product");
                  System.out.println("2.Name of the product");
@@ -123,6 +123,8 @@ public class Controller {
 
              else if(ch==6){
                  List<Product_Model> lis=prod.low_stock();
+                 if(lis.isEmpty()) System.out.println("ALL PRODUCTS ARE ABOVE THE THRESHOLD");
+                 else{
                  System.out.println("LOW STOCK PRODUCTS");
                  for(Product_Model p:lis){
                      System.out.println("Product Name - "+p.getName());
@@ -130,9 +132,10 @@ public class Controller {
                      System.out.println("Price        - "+p.getPrice());
                      System.out.println("Quantity     - "+p.getQuantity());
                      System.out.println();
-             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
 
              }}
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+             }
              else break;
          }
      }
