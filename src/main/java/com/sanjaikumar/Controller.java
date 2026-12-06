@@ -5,14 +5,19 @@ import java.util.Scanner;
 
 public class Controller {
     Scanner s;
+    private int user;
     Inventory prod=new Inventory();
-     public Controller(Scanner s){
+    OrderItem order;
+     public Controller(Scanner s,int u){
          this.s=s;
+         this.user=u;
      }
 
      public void choice(){
          while(true){
-//             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+
+             if(this.user==1){
+//            System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              System.out.println("1.LIST PRODUCTS");
              System.out.println("2.ADD PRODUCT");
              System.out.println("3.INCREASE STOCK");
@@ -137,6 +142,43 @@ public class Controller {
              System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              }
              else break;
+         }
+         else if(this.user==2){
+             System.out.println("1.VIEW PRODUCTS");
+             System.out.println("2.ORDER PRODUCTS");
+             System.out.println("3.CANCEL ORDER");
+             System.out.println("4.EXIT");
+             System.out.println();
+             System.out.println("Enter your choice: ");
+             int opt=s.nextInt();
+             if(opt==1){
+                 List<Product_Model> list=prod.getProd();
+                 if(list.isEmpty()) System.out.println("No stock in the inventory");
+                 else{
+                     System.out.println("Available Products: ");
+                     for(Product_Model p:list){
+                         System.out.println("Product Name - "+p.getName());
+                         System.out.println("Product ID   - "+p.getID());
+                         System.out.println("Price        - "+p.getPrice());
+                         System.out.println("Quantity     - "+p.getQuantity());
+                     }
+                 }
+             }
+             else if(opt==2){
+                 System.out.println("Enter Product Name: ");
+                 s.nextLine();
+                 String na=s.nextLine();
+                 Product_Model pd= prod.Search(na);
+                 if(pd==null) System.out.println("No relevent product found");
+                 else{
+                     System.out.println("Enter the quantity needed: ");
+                     int qt=s.nextInt();
+                     double price = qt*pd.getPrice();
+                     this.order=new OrderItem(pd.getID(),qt,price);
+                 }
+             }
+
+             }
          }
      }
 }

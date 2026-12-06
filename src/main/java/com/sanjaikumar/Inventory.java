@@ -67,6 +67,15 @@ public class Inventory {
         return l;
       }
 
+      public Product_Model Search(String name){
+        for(Product_Model p:l){
+            if(p.getName().equals(name)){
+                return p;
+            }
+        }
+        return null;
+      }
+
       public List<Product_Model> low_stock(){
         List<Product_Model> list=new ArrayList<>();
         for(Product_Model p:l){

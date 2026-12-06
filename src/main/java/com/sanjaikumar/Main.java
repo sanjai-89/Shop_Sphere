@@ -10,7 +10,12 @@ public class Main {
         System.out.println("-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
 
         Scanner s=new Scanner(System.in);
-        Controller c=new Controller(s);
+        System.out.println("Login as: ");
+        System.out.println();
+        System.out.println("1.Merchant");
+        System.out.println("2.Customer");
+        int user=s.nextInt();
+        Controller c=new Controller(s,user);
         c.choice();
 
     }
