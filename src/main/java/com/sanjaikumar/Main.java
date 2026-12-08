@@ -12,11 +12,14 @@ public class Main {
         Scanner s=new Scanner(System.in);
         System.out.println("Login as: ");
         System.out.println();
+        while(true){
         System.out.println("1.Merchant");
         System.out.println("2.Customer");
+        System.out.println("3.Exit");
         int user=s.nextInt();
         Controller c=new Controller(s,user);
+        if(user>2) break;
         c.choice();
 
     }
-}
+}}

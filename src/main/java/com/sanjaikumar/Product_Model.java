@@ -15,6 +15,14 @@ public class Product_Model {
         i+=1;
     }
 
+    public Product_Model(String name,int id,double price,int quantity){
+        this.name=name;
+        this.id=id;
+        this.price=price;
+        this.quantity=quantity;
+        if(id>=i) i=id+1;
+    }
+
     public String getName(){
         return this.name;
     }

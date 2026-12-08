@@ -1,4 +1,7 @@
 package com.sanjaikumar;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 import java.util.ArrayList;
 
@@ -6,9 +9,15 @@ public class Inventory {
     private List<Product_Model>l;
     private int low;
 
-    public Inventory(){
-        l=new ArrayList<>();
+//    public Inventory(){
+//        l=new ArrayList<>();
+//    }
+
+    public Inventory(List<Product_Model> list){
+        this.l=list;
     }
+
+
     public void set_threshold(int n){
         this.low=n;
     }
@@ -82,6 +91,10 @@ public class Inventory {
             if(p.getQuantity()<=low) list.add(p);
         }
         return list;
+      }
+
+      public void save(FileStorage file){
+        file.prod_add(l);
       }
 
 

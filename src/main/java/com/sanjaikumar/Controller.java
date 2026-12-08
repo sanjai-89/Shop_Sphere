@@ -6,11 +6,15 @@ import java.util.Scanner;
 public class Controller {
     Scanner s;
     private int user;
-    Inventory prod=new Inventory();
     OrderItem order;
+    Inventory prod;
+    private FileStorage file=new FileStorage();
+//    OrderService service=new OrderService();
      public Controller(Scanner s,int u){
          this.s=s;
          this.user=u;
+         this.prod=new Inventory(file.prod_load());
+
      }
 
      public void choice(){
@@ -141,7 +145,10 @@ public class Controller {
              }}
              System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              }
-             else break;
+             else {
+                 prod.save(file);
+                 break;
+             }
          }
          else if(this.user==2){
              System.out.println("1.VIEW PRODUCTS");
@@ -175,6 +182,8 @@ public class Controller {
                      int qt=s.nextInt();
                      double price = qt*pd.getPrice();
                      this.order=new OrderItem(pd.getID(),qt,price);
+
+
                  }
              }
 
