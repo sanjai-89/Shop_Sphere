@@ -6,10 +6,11 @@ import java.util.Scanner;
 public class Controller {
     Scanner s;
     private int user;
-    OrderItem order;
+    OrderItem order=new OrderItem();
     Inventory prod;
     private FileStorage file=new FileStorage();
-//    OrderService service=new OrderService();
+
+    OrderService service=new OrderService();
      public Controller(Scanner s,int u){
          this.s=s;
          this.user=u;
@@ -153,8 +154,9 @@ public class Controller {
          else if(this.user==2){
              System.out.println("1.VIEW PRODUCTS");
              System.out.println("2.ORDER PRODUCTS");
-             System.out.println("3.CANCEL ORDER");
-             System.out.println("4.EXIT");
+             System.out.println("3.VIEW ORDERS");
+             System.out.println("4.CANCEL ORDER");
+             System.out.println("5.EXIT");
              System.out.println();
              System.out.println("Enter your choice: ");
              int opt=s.nextInt();
@@ -172,6 +174,8 @@ public class Controller {
                  }
              }
              else if(opt==2){
+                 Orders or=new Orders();
+                 while(true){
                  System.out.println("Enter Product Name: ");
                  s.nextLine();
                  String na=s.nextLine();
@@ -179,14 +183,37 @@ public class Controller {
                  if(pd==null) System.out.println("No relevent product found");
                  else{
                      System.out.println("Enter the quantity needed: ");
-                     int qt=s.nextInt();
+                     int qt=Integer.parseInt(s.nextLine().trim());
                      double price = qt*pd.getPrice();
-                     this.order=new OrderItem(pd.getID(),qt,price);
-
-
+                     order=new OrderItem(pd.getID(),qt,price);
+                     or.add_order(order);
+                     System.out.println("1.Order another product");
+                     System.out.println("2.Complete Order");
+                     System.out.println("Enter your choice: ");
+                     int k=Integer.parseInt(s.nextLine().trim());
+                     if(k==2) break;
                  }
              }
+                 if(service.placeOrder(or.getlist(),prod)){
+                     or.setstatus(OrderStatus.COMPLETED);
 
+                 }
+                 else or.setstatus(OrderStatus.CANCELLED);
+                 Orders.add_allord(or);
+             }
+             else if(opt==3){
+                 List<Orders> orlist=Orders.getAllOrders();
+                 if(orlist.isEmpty()) System.out.println("No orders");
+                 else{
+                     for(Orders o:orlist){
+                         List<OrderItem> lis1;
+                     }
+                 }
+             }
+             else{
+                 file.order_add(Orders.getAllOrders());
+                 break;
+             }
              }
          }
      }

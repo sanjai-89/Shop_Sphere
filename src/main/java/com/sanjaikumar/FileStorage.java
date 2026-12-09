@@ -43,4 +43,8 @@ public class FileStorage {
         }
         return l;
     }
+
+    public void order_add(List<Orders> list){
+
+    }
 }

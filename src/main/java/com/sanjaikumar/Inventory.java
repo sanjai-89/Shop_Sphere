@@ -85,6 +85,13 @@ public class Inventory {
         return null;
       }
 
+      public int Search(int id){
+        for(Product_Model p:l){
+            if(p.getID()==id) return p.getQuantity();
+        }
+        return -1;
+      }
+
       public List<Product_Model> low_stock(){
         List<Product_Model> list=new ArrayList<>();
         for(Product_Model p:l){
