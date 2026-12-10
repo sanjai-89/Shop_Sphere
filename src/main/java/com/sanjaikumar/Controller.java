@@ -10,11 +10,12 @@ public class Controller {
     Inventory prod;
     private FileStorage file=new FileStorage();
 
-    OrderService service=new OrderService();
+    OrderService service;
      public Controller(Scanner s,int u){
          this.s=s;
          this.user=u;
          this.prod=new Inventory(file.prod_load());
+         this.service=new OrderService(file.order_load());
 
      }
 
@@ -152,12 +153,14 @@ public class Controller {
              }
          }
          else if(this.user==2){
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
              System.out.println("1.VIEW PRODUCTS");
              System.out.println("2.ORDER PRODUCTS");
              System.out.println("3.VIEW ORDERS");
              System.out.println("4.CANCEL ORDER");
              System.out.println("5.EXIT");
-             System.out.println();
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+//             System.out.println();
              System.out.println("Enter your choice: ");
              int opt=s.nextInt();
              if(opt==1){
@@ -165,15 +168,20 @@ public class Controller {
                  if(list.isEmpty()) System.out.println("No stock in the inventory");
                  else{
                      System.out.println("Available Products: ");
+                     System.out.println();
                      for(Product_Model p:list){
                          System.out.println("Product Name - "+p.getName());
                          System.out.println("Product ID   - "+p.getID());
                          System.out.println("Price        - "+p.getPrice());
                          System.out.println("Quantity     - "+p.getQuantity());
+                         System.out.println();
                      }
                  }
+
              }
              else if(opt==2){
+
+             System.out.println("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
                  Orders or=new Orders();
                  while(true){
                  System.out.println("Enter Product Name: ");
@@ -183,35 +191,62 @@ public class Controller {
                  if(pd==null) System.out.println("No relevent product found");
                  else{
                      System.out.println("Enter the quantity needed: ");
-                     int qt=Integer.parseInt(s.nextLine().trim());
+                     int qt=s.nextInt();
                      double price = qt*pd.getPrice();
-                     order=new OrderItem(pd.getID(),qt,price);
+                     order=new OrderItem(pd.getID(),qt,price,na);
                      or.add_order(order);
                      System.out.println("1.Order another product");
                      System.out.println("2.Complete Order");
                      System.out.println("Enter your choice: ");
-                     int k=Integer.parseInt(s.nextLine().trim());
-                     if(k==2) break;
+                     int k=s.nextInt();
+                     if(k==2) {
+                         or.setId();
+                         break;
+                     }
+                     System.out.println();
                  }
              }
                  if(service.placeOrder(or.getlist(),prod)){
                      or.setstatus(OrderStatus.COMPLETED);
 
                  }
-                 else or.setstatus(OrderStatus.CANCELLED);
-                 Orders.add_allord(or);
+                 else or.setstatus(OrderStatus.FAILED);
+                 service.add_allord(or);
              }
              else if(opt==3){
-                 List<Orders> orlist=Orders.getAllOrders();
+                 System.out.println("---------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+                 List<Orders> orlist=service.getAllOrders();
                  if(orlist.isEmpty()) System.out.println("No orders");
                  else{
                      for(Orders o:orlist){
-                         List<OrderItem> lis1;
+                         List<OrderItem> lis1=o.getlist();
+                         for(OrderItem ord:lis1){
+                             System.out.println("Order ID: "+o.getId());
+                             System.out.println("Product ID: "+ord.getProductId());
+                             System.out.println("Product Name: "+ord.getPname());
+                             System.out.println("Quantity purchased: "+ord.getQuantity());
+                             System.out.println("Total Price: "+ord.getPrice());
+                             System.out.println("Order Status: "+o.getStatus());
+                             System.out.println();
+                         }
                      }
                  }
              }
+             else if(opt==4){
+
+                 System.out.println("---------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
+                 System.out.println("Enter the orderID to cancel the order: ");
+                 int cd=s.nextInt();
+                 if(service.cancel(cd,prod)){
+                     System.out.println("Your Order of OrderID "+cd+" is cancelled");
+                 }
+                 else System.out.println("Enter Correct OrderID by verifying your previous orders");
+             }
              else{
-                 file.order_add(Orders.getAllOrders());
+                 prod.save(file);
+                 file.order_add(service.getAllOrders());
+
+                 System.out.println("---------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
                  break;
              }
              }

@@ -4,12 +4,21 @@ import java.util.List;
 
 public class Orders {
 
+    static int i=1;
+    private int id;
     private List<OrderItem> list;
     private OrderStatus status;
-    private static List<Orders> AllOrders=new ArrayList<>();
+
     public Orders(){
         this.list=new ArrayList<>();
         this.status=OrderStatus.PENDING;
+    }
+
+    public Orders(int id,OrderStatus status){
+        this.id=id;
+        this.status=status;
+        this.list=new ArrayList<>();
+        if(id>=i) i=id+1;
     }
 
     public void add_order(OrderItem or){
@@ -25,14 +34,18 @@ public class Orders {
         return list;
 
     }
-    public static void add_allord(Orders ord){
-//        AllOrders=new ArrayList<>();
-        AllOrders.add(ord);
+
+    public OrderStatus getStatus(){
+        return this.status;
     }
 
-    public static List<Orders> getAllOrders(){
-        return AllOrders;
+    public void setId(){
+        this.id=i++;
     }
+    public int getId(){
+        return this.id;
+    }
+
 
 
 

@@ -16,6 +16,7 @@ public class Main {
         System.out.println("1.Merchant");
         System.out.println("2.Customer");
         System.out.println("3.Exit");
+        System.out.println("Enter your role: ");
         int user=s.nextInt();
         Controller c=new Controller(s,user);
         if(user>2) break;
