@@ -9,7 +9,7 @@ public class OrderService {
     private  List<Orders> AllOrders=new ArrayList<>();
 
     public OrderService(List<Orders> list){
-        this.AllOrders=new ArrayList<>();
+        this.AllOrders=list;
     }
 
     public boolean placeOrder(List<OrderItem> l,Inventory inv){

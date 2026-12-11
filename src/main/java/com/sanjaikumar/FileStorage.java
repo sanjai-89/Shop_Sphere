@@ -93,6 +93,7 @@ public class FileStorage {
         } catch (IOException e) {
             System.out.println("Message: " + e.getMessage());
         }
+//        List<Orders> list=();
         return new ArrayList<>(map.values());
     }
 }
