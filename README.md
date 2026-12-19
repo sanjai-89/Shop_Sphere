@@ -83,19 +83,19 @@ Converted the console-based inventory and order management system into a RESTful
 
 **2. Order Placement Response**
 
-![Order Placement](Screenshots/Week3/order-placement.png)
+![Order Placement](Screenshots/order-placement.png)
 
 **3. Orders List Response**
 
-![Orders List](Screenshots/Week3/orders-list.png)
+![Orders List](Screenshots/orders-list.png)
 
 **4. 400 – Bad Request (Insufficient Stock)**
 
-![400 Bad Request](Screenshots/Week3/400-error.png)
+![400 Bad Request](Screenshots/400-error.png)
 
 **5. 404 – Not Found**
 
-![404 Not Found](Screenshots/Week3/404-error.png)
+![404 Not Found](Screenshots/404-error.png)
 
 ### ✅ Week 3 Completion Checklist
 
